@@ -1,9 +1,6 @@
 FROM eclipse-temurin:17-jdk-alpine AS build
 WORKDIR /app
-COPY .mvn/ .mvn/
-COPY mvnw pom.xml ./
-RUN ./mvnw dependency:go-offline -B
-COPY src ./src
+COPY . .
 RUN ./mvnw -B -DskipTests clean package
 
 FROM eclipse-temurin:17-jre-alpine
